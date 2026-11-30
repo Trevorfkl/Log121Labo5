@@ -1,11 +1,14 @@
 package com.example.app;
 
+import java.io.File;
+
 import com.example.commande.GestionnaireCommande;
 import com.example.controleur.ControleurTranslation;
 import com.example.controleur.ControleurZoom;
 import javafx.fxml.FXML;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
+import javafx.stage.FileChooser;
+
 import com.example.modele.ImageModele;
 import com.example.modele.Perspective;
 import com.example.vue.VuePerspective;
@@ -24,6 +27,7 @@ public class MainController {
     private Perspective perspective1;
     private Perspective perspective2;
     private Perspective perspectiveActive;
+    private FileChooser ChoisirFichier;
     private VuePerspective vuePersp1;
     private VuePerspective vuePersp2;
     private VuePerspective vueActive;
@@ -33,6 +37,7 @@ public class MainController {
         imageModele = new ImageModele();
         perspective1 = new Perspective();
         perspective2 = new Perspective();
+        ChoisirFichier = new FileChooser();
 
         VueVignette vueVignette = new VueVignette(imageModele);
         vuePersp1 = new VuePerspective(imageModele, perspective1);
@@ -47,6 +52,8 @@ public class MainController {
         panneauPerspective2.setOnMouseClicked(e -> selectionnerPanneau(panneauPerspective2, vuePersp2,perspective2));
 
         perspectiveActive = perspective1; 
+
+        ChoisirFichier.setTitle("Choisir une image");
     }
 
     @FXML
