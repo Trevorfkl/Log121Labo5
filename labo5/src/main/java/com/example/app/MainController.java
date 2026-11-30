@@ -1,6 +1,8 @@
 package com.example.app;
 
 import com.example.commande.GestionnaireCommande;
+import com.example.controleur.ControleurTranslation;
+import com.example.controleur.ControleurZoom;
 import javafx.fxml.FXML;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -8,6 +10,9 @@ import com.example.modele.ImageModele;
 import com.example.modele.Perspective;
 import com.example.vue.VuePerspective;
 import com.example.vue.VueVignette;
+import javafx.stage.FileChooser;
+import java.io.File;
+
 
 public class MainController {
 
@@ -19,6 +24,9 @@ public class MainController {
     private Perspective perspective1;
     private Perspective perspective2;
     private Perspective perspectiveActive;
+    private VuePerspective vuePersp1;
+    private VuePerspective vuePersp2;
+    private VuePerspective vueActive;
 
     @FXML
     public void initialize() {
@@ -27,21 +35,30 @@ public class MainController {
         perspective2 = new Perspective();
 
         VueVignette vueVignette = new VueVignette(imageModele);
-        VuePerspective vuePersp1 = new VuePerspective(imageModele, perspective1);
-        VuePerspective vuePersp2 = new VuePerspective(imageModele, perspective2);
-
+        vuePersp1 = new VuePerspective(imageModele, perspective1);
+        vuePersp2 = new VuePerspective(imageModele, perspective2);
+        
         panneauVignette.setCenter(vueVignette);
         panneauPerspective1.setCenter(vuePersp1);
         panneauPerspective2.setCenter(vuePersp2);
         
+        panneauVignette.setOnMouseClicked(e -> selectionnerPanneau(panneauVignette,null,null));
+        panneauPerspective1.setOnMouseClicked(e -> selectionnerPanneau(panneauPerspective1,vuePersp1,perspective1));
+        panneauPerspective2.setOnMouseClicked(e -> selectionnerPanneau(panneauPerspective2, vuePersp2,perspective2));
+
         perspectiveActive = perspective1; 
     }
 
     @FXML
-    public void ouvrirImage() {
-        String chemin = "chemin/vers/image.jpg";
-        imageModele.setImage(chemin);
-    }
+    public void ouvrirImage(){
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Ovrir une Imgage");
+        fileChooser.getExtensionFilters().addAll( new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp"));
+        File fichier = fileChooser.showOpenDialog(panneauVignette.getScene().getWindow());
+        if(fichier != null){
+            imageModele.setImage(fichier.toURI().toString());
+        }
+    } 
 
     @FXML
     public void defaireAction() {
@@ -51,4 +68,37 @@ public class MainController {
     @FXML
     public void sauvegarder() {
     }
+
+    
+
+    private void selectionnerPanneau(BorderPane panneau, VuePerspective vuePerspective, Perspective perspective) {
+        panneauVignette.setStyle("");
+        panneauPerspective2.setStyle("");
+        panneauPerspective1.setStyle("");
+        panneau.setStyle("-fx-border-color: blue; -fx-border-width: 3;");
+        
+        vueActive = vuePerspective;
+        perspectiveActive = perspective;
+        
+        }
+    
+    private void selectionnerVignette() {
+        perspectiveActive = null;
+        panneauPerspective1.setStyle("");
+        panneauPerspective2.setStyle("");
+        panneauVignette.setStyle("-fx-border-color: #0078D7; -fx-border-width: 3;");
+    }
+
+    @FXML 
+    public void modeTranslation(){
+        vuePersp1.setControleur(new ControleurTranslation(perspective1));
+        vuePersp2.setControleur(new ControleurTranslation(perspective2));
+    }
+
+    @FXML
+    public void modeZoom(){
+        vuePersp1.setControleur(new ControleurZoom(perspective1));
+        vuePersp2.setControleur(new ControleurZoom(perspective2));
+    }
+    
 }

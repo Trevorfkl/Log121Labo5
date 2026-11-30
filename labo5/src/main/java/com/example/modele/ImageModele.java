@@ -14,7 +14,7 @@ public class ImageModele extends Observable implements Serializable {
 
     public void setImage(String chemin) {
         this.chemin = chemin;
-        this.image = new Image("file:" + chemin);
+        this.image = new Image(chemin);
         notifyObservers();
     }
     

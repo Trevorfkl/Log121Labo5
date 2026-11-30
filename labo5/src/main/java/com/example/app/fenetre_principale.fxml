@@ -11,17 +11,21 @@
 <BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.app.MainController">
     <top>
         <MenuBar>
-            <Menu text="Fichier">
-                
-                
+            <Menu text="Fichier">               
                 <MenuItem text="Sauvegarder perspective" onAction="#sauvegarder" />
                 <MenuItem text="Charger perspective"/>
                 <SeparatorMenuItem/>
                 <MenuItem text="Charger image" onAction="#ouvrirImage" />
                 <SeparatorMenuItem/>
                 <MenuItem text="Quitter"/>
-                
             </Menu>
+
+            <Menu text ="Mode">
+                <MenuItem text="Translation" onAction="#modeTranslation"/>
+                <MenuItem text="Zoom" onAction="#modeZoom"/>
+            </Menu>
+
+
             <Menu text="Édition">
                 <MenuItem text="Défaire (Undo)" onAction="#defaireAction" />
                 <MenuItem text="refaire (Redo)" />
@@ -36,9 +40,8 @@
         <SplitPane dividerPositions="0.33, 0.67">
             <items>
                 <BorderPane fx:id="panneauVignette" />
-                <BorderPane fx:id="panneauPerspective1"/>
-                <BorderPane fx:id="panneauPerspective2"/>
-                <HBox fx:id="panneauPerspectives" spacing="10" alignment="CENTER" />
+                <BorderPane fx:id="panneauPerspective1" />
+                <BorderPane fx:id="panneauPerspective2" />
             </items>
         </SplitPane>
     </center>
