@@ -1,4 +1,5 @@
 package com.example.controleur;
+import com.example.commande.CommandeTranslation;
 import com.example.commande.CommandeZoom;
 import com.example.commande.GestionnaireCommande;
 import com.example.modele.Perspective;
@@ -30,10 +31,10 @@ public class ControleurZoom implements Controleur {
 
     @Override 
     public void mouseReleased(MouseEvent e){
-        double zoomNouveau = perspective.getZoom();
-        if(zoomNouveau != zoomAncien){
-            CommandeZoom cmd = new CommandeZoom(perspective, zoomAncien, zoomNouveau);
-            GestionnaireCommande.getInstance().executeCommande(cmd);
+        if(zoomAncien != zoom){
+            CommandeZoom comZoom = new CommandeZoom(perspective, zoomAncien, zoom);
+            
+            GestionnaireCommande.getInstance().executeCommande(comZoom);
         }
     }
     
