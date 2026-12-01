@@ -1,9 +1,9 @@
 package com.example.modele;
 
 import com.example.observer.Observable;
-import java.io.Serializable;
 
-public class Perspective extends Observable implements Serializable {
+
+public class Perspective extends Observable{
     private double zoom = 1.0;
     private double translationX = 0.0;
     private double translationY = 0.0;
