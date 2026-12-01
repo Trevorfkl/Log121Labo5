@@ -1,6 +1,4 @@
 package com.example.controleur;
-import com.example.commande.CommandeZoom;
-import com.example.commande.GestionnaireCommande;
 import com.example.modele.Perspective;
 import javafx.scene.input.MouseEvent;
 

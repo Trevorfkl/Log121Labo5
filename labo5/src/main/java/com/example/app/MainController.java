@@ -2,6 +2,8 @@ package com.example.app;
 
 import java.io.File;
 
+import com.example.commande.CommandeTranslation;
+import com.example.commande.CommandeZoom;
 import com.example.commande.GestionnaireCommande;
 import com.example.controleur.ControleurTranslation;
 import com.example.controleur.ControleurZoom;
@@ -13,8 +15,6 @@ import com.example.modele.ImageModele;
 import com.example.modele.Perspective;
 import com.example.vue.VuePerspective;
 import com.example.vue.VueVignette;
-import javafx.stage.FileChooser;
-import java.io.File;
 
 
 public class MainController {
@@ -31,6 +31,9 @@ public class MainController {
     private VuePerspective vuePersp1;
     private VuePerspective vuePersp2;
     private VuePerspective vueActive;
+    public double zoomSauvegarder;
+    public double xSauvegarder;
+    public double ySauvegarder;
 
     @FXML
     public void initialize() {
@@ -52,16 +55,13 @@ public class MainController {
         panneauPerspective2.setOnMouseClicked(e -> selectionnerPanneau(panneauPerspective2, vuePersp2,perspective2));
 
         perspectiveActive = perspective1; 
-
-        ChoisirFichier.setTitle("Choisir une image");
     }
 
     @FXML
     public void ouvrirImage(){
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Ovrir une Imgage");
-        fileChooser.getExtensionFilters().addAll( new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp"));
-        File fichier = fileChooser.showOpenDialog(panneauVignette.getScene().getWindow());
+        ChoisirFichier.setTitle("Ouvrir une Image");
+        ChoisirFichier.getExtensionFilters().addAll( new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp"));
+        File fichier = ChoisirFichier.showOpenDialog(panneauVignette.getScene().getWindow());
         if(fichier != null){
             imageModele.setImage(fichier.toURI().toString());
         }
@@ -71,9 +71,18 @@ public class MainController {
     public void defaireAction() {
         GestionnaireCommande.getInstance().commandeDefaire(perspectiveActive);
     }
-    
+
     @FXML
     public void sauvegarder() {
+        zoomSauvegarder = perspectiveActive.getZoom();
+        xSauvegarder = perspectiveActive.getTranslationX();
+        ySauvegarder = perspectiveActive.getTranslationY();
+    }
+
+    public void charger() {
+        GestionnaireCommande g = GestionnaireCommande.getInstance();
+        g.executeCommande(new CommandeZoom(perspectiveActive, perspectiveActive.getZoom(), zoomSauvegarder));
+        g.executeCommande(new CommandeTranslation(perspectiveActive,perspectiveActive.getTranslationX(), perspectiveActive.getTranslationY(), xSauvegarder, ySauvegarder));
     }
 
     

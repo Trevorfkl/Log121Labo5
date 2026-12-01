@@ -13,7 +13,7 @@
         <MenuBar>
             <Menu text="Fichier">               
                 <MenuItem text="Sauvegarder perspective" onAction="#sauvegarder" />
-                <MenuItem text="Charger perspective"/>
+                <MenuItem text="Charger perspective" onAction="#charger"/>
                 <SeparatorMenuItem/>
                 <MenuItem text="Charger image" onAction="#ouvrirImage" />
                 <SeparatorMenuItem/>
@@ -28,11 +28,6 @@
 
             <Menu text="Édition">
                 <MenuItem text="Défaire (Undo)" onAction="#defaireAction" />
-                <MenuItem text="refaire (Redo)" />
-            </Menu>
-
-            <Menu text="Presse-Papier">
-
             </Menu>
         </MenuBar>
     </top>
