@@ -27,6 +27,7 @@
 
 
             <Menu text="Édition">
+                <MenuItem text="Refaire (Redo)" onAction="#refaireAction" />
                 <MenuItem text="Défaire (Undo)" onAction="#defaireAction" />
             </Menu>
         </MenuBar>

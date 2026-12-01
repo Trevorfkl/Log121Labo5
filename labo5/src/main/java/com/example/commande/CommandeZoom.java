@@ -24,6 +24,11 @@ public class CommandeZoom implements Commande {
     }
 
     @Override 
+    public void refaire(){
+        perspective.setZoom(zoomAncien);
+    }
+
+    @Override 
     public Perspective getPerspective(){
         return perspective;
     } 

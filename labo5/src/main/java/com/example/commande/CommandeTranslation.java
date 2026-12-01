@@ -28,6 +28,11 @@ public class CommandeTranslation implements Commande {
     }
 
     @Override 
+    public void refaire(){
+        perspective.setTranslation(ancienY,nouveauX);
+    }
+
+    @Override 
     public Perspective getPerspective(){
         return perspective;
     }

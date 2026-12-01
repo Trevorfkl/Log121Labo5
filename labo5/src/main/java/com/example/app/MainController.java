@@ -9,12 +9,16 @@ import com.example.controleur.ControleurTranslation;
 import com.example.controleur.ControleurZoom;
 import javafx.fxml.FXML;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.FileChooser;
 
 import com.example.modele.ImageModele;
 import com.example.modele.Perspective;
 import com.example.vue.VuePerspective;
 import com.example.vue.VueVignette;
+
+import javafx.scene.layout.Region;
+import javafx.scene.shape.Rectangle;
 
 
 public class MainController {
@@ -49,10 +53,15 @@ public class MainController {
         panneauVignette.setCenter(vueVignette);
         panneauPerspective1.setCenter(vuePersp1);
         panneauPerspective2.setCenter(vuePersp2);
-        
+        panneauPerspective1.setMinSize(0, 0);
+        panneauPerspective2.setMinSize(0, 0);
+
         panneauVignette.setOnMouseClicked(e -> selectionnerPanneau(panneauVignette,null,null));
         panneauPerspective1.setOnMouseClicked(e -> selectionnerPanneau(panneauPerspective1,vuePersp1,perspective1));
         panneauPerspective2.setOnMouseClicked(e -> selectionnerPanneau(panneauPerspective2, vuePersp2,perspective2));
+
+        appliquerClip(vuePersp1);
+        appliquerClip(vuePersp2);
 
         perspectiveActive = perspective1; 
     }
@@ -70,6 +79,11 @@ public class MainController {
     @FXML
     public void defaireAction() {
         GestionnaireCommande.getInstance().commandeDefaire(perspectiveActive);
+    }
+
+    @FXML
+    public void refaireAction(){
+        GestionnaireCommande.getInstance().commandeRefaire(perspectiveActive);
     }
 
     @FXML
@@ -98,12 +112,7 @@ public class MainController {
         
         }
     
-    private void selectionnerVignette() {
-        perspectiveActive = null;
-        panneauPerspective1.setStyle("");
-        panneauPerspective2.setStyle("");
-        panneauVignette.setStyle("-fx-border-color: #0078D7; -fx-border-width: 3;");
-    }
+    
 
     @FXML 
     public void modeTranslation(){
@@ -116,5 +125,13 @@ public class MainController {
         vuePersp1.setControleur(new ControleurZoom(perspective1));
         vuePersp2.setControleur(new ControleurZoom(perspective2));
     }
+
+    private void appliquerClip(Region panneau){
+        Rectangle clip = new Rectangle();
+        clip.widthProperty().bind(panneau.widthProperty());
+        clip.heightProperty().bind(panneau.heightProperty());
+        panneau.setClip(clip);
+    }
+    
     
 }

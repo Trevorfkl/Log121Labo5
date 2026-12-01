@@ -1,4 +1,6 @@
 package com.example.controleur;
+import com.example.commande.CommandeZoom;
+import com.example.commande.GestionnaireCommande;
 import com.example.modele.Perspective;
 import javafx.scene.input.MouseEvent;
 
@@ -28,7 +30,11 @@ public class ControleurZoom implements Controleur {
 
     @Override 
     public void mouseReleased(MouseEvent e){
-
+        double zoomNouveau = perspective.getZoom();
+        if(zoomNouveau != zoomAncien){
+            CommandeZoom cmd = new CommandeZoom(perspective, zoomAncien, zoomNouveau);
+            GestionnaireCommande.getInstance().executeCommande(cmd);
+        }
     }
     
 }

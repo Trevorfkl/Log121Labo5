@@ -8,9 +8,11 @@ import java.util.Stack;
 public class GestionnaireCommande {
     private static GestionnaireCommande instance;
     private Map<Perspective, Stack<Commande>> historique;
+    private Map<Perspective, Stack<Commande>> historiqueRefaire;
 
     private GestionnaireCommande() {
         historique = new HashMap<>();
+        historiqueRefaire = new HashMap<>();
     }
 
     public static GestionnaireCommande getInstance() {
@@ -31,6 +33,23 @@ public class GestionnaireCommande {
         if (historique.containsKey(p) && !historique.get(p).isEmpty()) {
             Commande c = historique.get(p).pop();
             c.defaire();
+
+            if(!historiqueRefaire.containsKey(p)){
+                historiqueRefaire.put(p, new Stack<>());
+            }
+            historiqueRefaire.get(p).push(c);
+        }
+    }
+
+    public void commandeRefaire(Perspective p){
+        if(historiqueRefaire.containsKey(p) && !historiqueRefaire.get(p).isEmpty()){
+           Commande c = historiqueRefaire.get(p).pop();
+           c.execute();
+           
+           if(!historique.containsKey(p)){
+            historique.put(p, new Stack<>());
+           }
+           historique.get(p).push(c);
         }
     }
 }
