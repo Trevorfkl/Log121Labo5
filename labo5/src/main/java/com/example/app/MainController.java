@@ -1,7 +1,5 @@
 package com.example.app;
 
-import java.io.File;
-
 import com.example.commande.CommandeTranslation;
 import com.example.commande.CommandeZoom;
 import com.example.commande.GestionnaireCommande;
@@ -14,6 +12,8 @@ import com.example.modele.ImageModele;
 import com.example.modele.Perspective;
 import com.example.vue.VuePerspective;
 import com.example.vue.VueImage;
+import com.example.modele.EtatApplication;
+import java.io.*;
 
 
 
@@ -79,7 +79,7 @@ public class MainController {
         GestionnaireCommande.getInstance().commandeRefaire(perspectiveActive);
     }
 
-    @FXML
+    /*@FXML
     public void sauvegarder() {
         zoomSauvegarder = perspectiveActive.getZoom();
         xSauvegarder = perspectiveActive.getTranslationX();
@@ -90,7 +90,63 @@ public class MainController {
         GestionnaireCommande g = GestionnaireCommande.getInstance();
         g.executeCommande(new CommandeZoom(perspectiveActive, perspectiveActive.getZoom(), zoomSauvegarder));
         g.executeCommande(new CommandeTranslation(perspectiveActive,perspectiveActive.getTranslationX(), perspectiveActive.getTranslationY(), xSauvegarder, ySauvegarder));
+    }*/
+
+
+    @FXML
+public void sauvegarder() {
+    ChoisirFichier.setTitle("Sauvegarder l'état");
+    ChoisirFichier.getExtensionFilters().clear();
+    ChoisirFichier.getExtensionFilters().add(
+        new FileChooser.ExtensionFilter("Fichier de sauvegarde (*.ser)", "*.ser")
+    );
+    File fichier = ChoisirFichier.showSaveDialog(panneauVignette.getScene().getWindow());
+
+    if (fichier != null) {
+        EtatApplication etat = new EtatApplication(
+            imageModele.getChemin(), perspective1, perspective2
+        );
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fichier))) {
+            oos.writeObject(etat);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+}
+
+@FXML
+public void charger() {
+    ChoisirFichier.setTitle("Charger une sauvegarde");
+    ChoisirFichier.getExtensionFilters().clear();
+    ChoisirFichier.getExtensionFilters().add(
+        new FileChooser.ExtensionFilter("Fichier de sauvegarde (*.ser)", "*.ser")
+    );
+    File fichier = ChoisirFichier.showOpenDialog(panneauVignette.getScene().getWindow());
+
+    if (fichier != null) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fichier))) {
+            EtatApplication etat = (EtatApplication) ois.readObject();
+
+            if (etat.getCheminImage() != null) {
+                imageModele.setImage(etat.getCheminImage());
+            }
+
+            perspective1.setZoom(etat.getPerspective1().getZoom());
+            perspective1.setTranslation(
+                etat.getPerspective1().getTranslationX(),
+                etat.getPerspective1().getTranslationY()
+            );
+
+            perspective2.setZoom(etat.getPerspective2().getZoom());
+            perspective2.setTranslation(
+                etat.getPerspective2().getTranslationX(),
+                etat.getPerspective2().getTranslationY()
+            );
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+}
 
     
 
