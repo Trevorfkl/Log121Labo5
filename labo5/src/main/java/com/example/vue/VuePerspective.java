@@ -31,7 +31,6 @@ public class VuePerspective extends BorderPane implements Observer {
 
         this.setCenter(imageView);
         BorderPane.setAlignment(imageView, Pos.CENTER);
-        //this.getChildren().add(imageView);
     }
 
     public void setControleur(Controleur c) {

@@ -7,11 +7,11 @@ import com.example.observer.Observable;
 import com.example.observer.Observer;
 import javafx.geometry.Pos;
 
-public class VueVignette extends BorderPane implements Observer {
+public class VueImage extends BorderPane implements Observer {
     private ImageModele imageModele;
     private ImageView imageView;
 
-    public VueVignette(ImageModele imageModele) {
+    public VueImage(ImageModele imageModele) {
         this.imageModele = imageModele;
         this.imageModele.addObserver(this);
         this.imageView = new ImageView();
@@ -22,8 +22,6 @@ public class VueVignette extends BorderPane implements Observer {
 
         this.setCenter(imageView);
         BorderPane.setAlignment(imageView, Pos.CENTER);
-
-        //this.getChildren().add(imageView);
     }
 
     @Override
